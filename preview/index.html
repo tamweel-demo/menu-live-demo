@@ -1255,15 +1255,15 @@ function optOf(item, gid, oid) {
    البرجر
    ============================================================ */
 const IMG = {
-  bun_bottom: { src: 'assets/bun_bottom.webp', w: 210, h: 58 },
-  bun_top: { src: 'assets/bun_top.webp', w: 210, h: 109 },
-  patty: { src: 'assets/patty.webp', w: 190, h: 94 },
-  cheese: { src: 'assets/cheese.webp', w: 200, h: 106 },
-  bacon: { src: 'assets/bacon.webp', w: 196, h: 49 },
-  lettuce: { src: 'assets/lettuce.webp', w: 190, h: 125 },
-  tomato: { src: 'assets/tomato.webp', w: 180, h: 62 },
-  pickles: { src: 'assets/pickles.webp', w: 150, h: 46 },
-  egg: { src: 'assets/egg.webp', w: 176, h: 96 },
+  bun_bottom: { src: 'assets/bun_bottom.webp', w: 231, h: 64 },
+  bun_top: { src: 'assets/bun_top.webp', w: 231, h: 120 },
+  patty: { src: 'assets/patty.webp', w: 209, h: 103 },
+  cheese: { src: 'assets/cheese.webp', w: 220, h: 117 },
+  bacon: { src: 'assets/bacon.webp', w: 216, h: 54 },
+  lettuce: { src: 'assets/lettuce.webp', w: 209, h: 138 },
+  tomato: { src: 'assets/tomato.webp', w: 198, h: 68 },
+  pickles: { src: 'assets/pickles.webp', w: 165, h: 51 },
+  egg: { src: 'assets/egg.webp', w: 194, h: 106 },
   mushroom: { src: 'assets/mushroom.webp', w: 176, h: 46 },
   onion: { src: 'assets/onion.webp', w: 172, h: 45 },
   jalapeno: { src: 'assets/jalapeno.webp', w: 168, h: 44 },
@@ -1323,7 +1323,7 @@ function burgerLayers(item, sel) {
     },
   });
 
-  L.push({ key: 'bun-b', h: Math.round(IMG.bun_bottom.h * 0.62), draw: (y) => imgLayer('bun_bottom', y) });
+  L.push({ key: 'bun-b', h: Math.round(IMG.bun_bottom.h * 0.55), draw: (y) => imgLayer('bun_bottom', y) });
 
   sel0(sel, 'sauce').forEach((s) => {
     const o = optOf(item, 'sauce', s);
@@ -1334,39 +1334,39 @@ function burgerLayers(item, sel) {
   const pattyOpt = optOf(item, 'patty', sel0(sel, 'patty')[0]);
   const nPatty = pattyOpt && pattyOpt.layer ? pattyOpt.layer.n : 1;
   for (let i = 0; i < nPatty; i++) {
-    L.push({ key: 'patty' + i, h: Math.round(IMG.patty.h * 0.62), draw: (y) => imgLayer('patty', y) });
+    L.push({ key: 'patty' + i, h: Math.round(IMG.patty.h * 0.55), draw: (y) => imgLayer('patty', y) });
   }
 
   sel0(sel, 'cheese').forEach((c) => {
-    L.push({ key: 'cheese-' + c, h: Math.round(IMG.cheese.h * 0.62), draw: (y) => imgLayer('cheese', y) });
+    L.push({ key: 'cheese-' + c, h: Math.round(IMG.cheese.h * 0.55), draw: (y) => imgLayer('cheese', y) });
   });
 
   if (has(sel, 'extras', 'bacon')) {
-    L.push({ key: 'bacon', h: Math.round(IMG.bacon.h * 0.62), draw: (y) => imgLayer('bacon', y) });
+    L.push({ key: 'bacon', h: Math.round(IMG.bacon.h * 0.55), draw: (y) => imgLayer('bacon', y) });
   }
   if (has(sel, 'extras', 'mushroom')) {
-    L.push({ key: 'mushroom', h: Math.round(IMG.mushroom.h * 0.62), draw: (y) => imgLayer('mushroom', y) });
+    L.push({ key: 'mushroom', h: Math.round(IMG.mushroom.h * 0.55), draw: (y) => imgLayer('mushroom', y) });
   }
   if (has(sel, 'extras', 'egg')) {
-    L.push({ key: 'egg', h: Math.round(IMG.egg.h * 0.62), draw: (y) => imgLayer('egg', y) });
+    L.push({ key: 'egg', h: Math.round(IMG.egg.h * 0.55), draw: (y) => imgLayer('egg', y) });
   }
   if (has(sel, 'extras', 'onion')) {
-    L.push({ key: 'onion', h: Math.round(IMG.onion.h * 0.62), draw: (y) => imgLayer('onion', y) });
+    L.push({ key: 'onion', h: Math.round(IMG.onion.h * 0.55), draw: (y) => imgLayer('onion', y) });
   }
   if (has(sel, 'extras', 'jalapeno')) {
-    L.push({ key: 'jalapeno', h: Math.round(IMG.jalapeno.h * 0.62), draw: (y) => imgLayer('jalapeno', y) });
+    L.push({ key: 'jalapeno', h: Math.round(IMG.jalapeno.h * 0.55), draw: (y) => imgLayer('jalapeno', y) });
   }
   if (has(sel, 'veg', 'lettuce')) {
-    L.push({ key: 'lettuce', h: Math.round(IMG.lettuce.h * 0.62), draw: (y) => imgLayer('lettuce', y) });
+    L.push({ key: 'lettuce', h: Math.round(IMG.lettuce.h * 0.55), draw: (y) => imgLayer('lettuce', y) });
   }
   if (has(sel, 'veg', 'tomato')) {
-    L.push({ key: 'tomato', h: Math.round(IMG.tomato.h * 0.62), draw: (y) => imgLayer('tomato', y) });
+    L.push({ key: 'tomato', h: Math.round(IMG.tomato.h * 0.55), draw: (y) => imgLayer('tomato', y) });
   }
   if (has(sel, 'veg', 'pickles')) {
-    L.push({ key: 'pickles', h: Math.round(IMG.pickles.h * 0.62), draw: (y) => imgLayer('pickles', y) });
+    L.push({ key: 'pickles', h: Math.round(IMG.pickles.h * 0.55), draw: (y) => imgLayer('pickles', y) });
   }
 
-  L.push({ key: 'bun-t', h: Math.round(IMG.bun_top.h * 0.62), draw: (y) => imgLayer('bun_top', y) });
+  L.push({ key: 'bun-t', h: Math.round(IMG.bun_top.h * 0.55), draw: (y) => imgLayer('bun_top', y) });
 
   const total = L.reduce((a, l) => a + l.h, 0);
   L.topBound = GROUND - total - 126;
