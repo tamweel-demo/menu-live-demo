@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سكريبت عرض ٥ دقايق — منيو لايف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 14mm 14mm; }
+  body { font-family: "Cairo","Segoe UI",sans-serif; margin:0; color:#1E1A17; font-size:10.8pt; line-height:1.62; }
+  h1 { font-size: 18pt; margin: 0 0 4px; }
+  .sub { color:#6B5A4E; font-size:9.6pt; margin-bottom:14px; }
+  .step { border:1px solid #EADBCB; border-radius:10px; padding:9px 12px; margin-bottom:9px; background:#FFFCF8; page-break-inside: avoid; }
+  .step h2 { font-size: 11.4pt; margin:0 0 4px; color:#B25B18; display:flex; gap:8px; align-items:center; }
+  .t { background:#FF7A2F; color:#fff; border-radius:999px; font-size:8.6pt; padding:1px 9px; font-weight:800; }
+  .say { border-inline-start: 3px solid #FFB84D; padding-inline-start: 10px; margin: 4px 0; }
+  .do { font-size:9.4pt; color:#6B5A4E; }
+  .q { background:#16301F; color:#A8E6BE; border-radius:8px; padding:6px 10px; font-size:9.6pt; margin-top:5px; }
+  ul { margin:4px 0; padding-inline-start:16px; }
+  .warn { border:1px dashed #E0A; border-color:#D9A6A6; background:#FFF6F6; border-radius:10px; padding:8px 11px; font-size:9.6pt; }
+</style>
+</head>
+<body>
+
+<h1>سكريبت عرض ٥ دقايق — لصاحب مطعم أو كافيه</h1>
+<div class="sub">الهدف من العرض: موافقة على بايلوت أسبوعين في فرع واحد — مش بيع اشتراك من أول مرة.</div>
+
+<div class="step">
+  <h2><span class="t">٠:٠٠ – ٠:٤٠</span> افتح بالعميل، مش بالمنتج</h2>
+  <div class="say">«قبل ما أوريك حاجة — لما حد يقعد على ترابيزة عندك، مين بيقنعه ياخد جبنة زيادة أو بولا آيس كريم تانية؟»</div>
+  <div class="do">اسمع. أغلب الإجابات: الويتر، أو محدش. ده المدخل بتاعك.</div>
+</div>
+
+<div class="step">
+  <h2><span class="t">٠:٤٠ – ١:٣٠</span> المشكلة بالأرقام اللي تخصه</h2>
+  <div class="say">«الإضافات هي أعلى حاجة مكسب في المطعم. المشكلة إن العميل مش شايفها ولا عارف سعرها هيكون كام في الآخر، فمش بيطلبها. ومع كل طلب من تطبيق توصيل، بتدفع عمولة على كل جنيه.»</div>
+  <div class="do">متكلمش عن نسب مبيعات مش مقاسة عندك — قول إن الرقم بيتقاس في البايلوت.</div>
+</div>
+
+<div class="step">
+  <h2><span class="t">١:٣٠ – ٢:٣٠</span> الديمو — أول ٤٠ ثانية هي كل حاجة</h2>
+  <div class="do">افتح <strong>menulive-demo.surge.sh</strong> على موبايلك، وحطه قدامه. ابدأ بالآيس كريم:</div>
+  <div class="say">«امسح الكود كأنك قاعد على الترابيزة… دوس فراولة… مانجو… شوكولاتة. شايف البولات وهي بتتملى في الكوباية؟ والسعر تحت بيتحرك مع كل بولا.»</div>
+  <div class="do">بعدين البرجر: غيّر اللحمة لقطعتين، ضيف جبنة مدخنة وبيكون — الطبقات بتنزل على البرجر واحدة واحدة. بعدين العصير: اختار فواكه والكاسة بتتملى لون ورا لون.</div>
+</div>
+
+<div class="step">
+  <h2><span class="t">٢:٣٠ – ٣:١٥</span> وريه اللي بيوصله هو</h2>
+  <div class="say">«الطلب بيوصل المطبخ مكتوب زي ما اتبنى: عيش سمسم، قطعتين لحمة، شيدر، بيكون، من غير مخلل. وشوف الشاشة: طلبات لحظية، تقفّل أي صنف خلص بضغطة، وتقرير بيقولك أنهي إضافة بتتكسب.»</div>
+  <div class="do">افتح شاشة المطبخ واللوحة. سيب الموبايل في إيده لو حب يجرّب.</div>
+</div>
+
+<div class="step">
+  <h2><span class="t">٣:١٥ – ٤:٠٠</span> الفرق اللي يهمه: صفر عمولة</h2>
+  <div class="say">«مش بناخد نسبة من طلباتك. اشتراك ثابت، وكل طلباتك وبيانات عملائك بتاعتك — تقدر تسحبها في أي وقت.»</div>
+</div>
+
+<div class="step">
+  <h2><span class="t">٤:٠٠ – ٤:٤٠</span> البايلوت مش الاشتراك</h2>
+  <div class="say">«مش هطلب منك تشترك. أسبوعين، فرع واحد، منيوك الحقيقي. إحنا ندخّل الأصناف والإضافات ونطبع أكواد الترابيزات وندرّب الكاشير. وفي الآخر نقعد على أرقام: نسبة الترابيزات اللي طلبت من QR، ومتوسط الفاتورة مقارنة بالطلب العادي، ونسبة الإضافات. لو الأرقام مش عاجبتك، توقف من غير التزام.»</div>
+</div>
+
+<div class="step">
+  <h2><span class="t">٤:٤٠ – ٥:٠٠</span> اقفل بسؤال واحد</h2>
+  <div class="q">«لو جربنا أسبوعين على ٥ ترابيزات عندك، مين من فريقك هيكون مسؤول إنه يتابع معايا؟»</div>
+  <div class="do">سؤال بيفتح التنفيذ بدل «فكر وشوف». متكلمش عن السعر قبل ما يسأل.</div>
+</div>
+
+<div class="warn">
+  <strong>حاجات ممنوعة في العرض:</strong> متوعدش بأرقام مبيعات («هتزود ٣٠٪») — قول إنها بتتقاس في البايلوت. متقولش إن الديمو شغال عند عميل. ومتبعتش أي حاجة أو تعمل أي تركيب من غير موافقة أحمد.
+</div>
+
+</body>
+</html>
