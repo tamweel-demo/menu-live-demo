@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منيو لايف — ورقة العرض (صفحة واحدة)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Cairo", "Segoe UI", sans-serif; margin: 0; color: #1E1A17; background: #fff; font-size: 10.1pt; line-height: 1.45; zoom: 0.93; }
+  .head { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #FF7A2F; padding-bottom: 10px; margin-bottom: 12px; }
+  .mark { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(145deg,#FF7A2F,#FFB84D); display: flex; align-items: center; justify-content: center; }
+  .head h1 { margin: 0; font-size: 20pt; letter-spacing: -0.4px; }
+  .head p { margin: 0; font-size: 9.5pt; color: #6B5A4E; }
+  .temp { margin-inline-start: auto; font-size: 8pt; background: #FFF1E2; color: #B25B18; border: 1px solid #FFD8B0; border-radius: 999px; padding: 3px 10px; }
+  h2 { font-size: 11pt; margin: 10px 0 5px; color: #B25B18; }
+  ul { margin: 0; padding-inline-start: 16px; }
+  li { margin-bottom: 2.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border: 1px solid #EADBCB; border-radius: 10px; padding: 9px 11px; background: #FFFCF8; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #EADBCB; padding: 5px 7px; text-align: start; font-size: 9.6pt; vertical-align: top; }
+  th { background: #FFF4E9; font-weight: 800; }
+  .note { font-size: 8.6pt; color: #7A6A60; margin-top: 4px; }
+  .pill { display: inline-block; background: #16301F; color: #7FD79F; border-radius: 999px; padding: 1px 8px; font-size: 8.4pt; font-weight: 800; }
+  .foot { margin-top: 12px; border-top: 1px solid #EADBCB; padding-top: 8px; font-size: 8.6pt; color: #6B5A4E; display: flex; justify-content: space-between; }
+  strong { font-weight: 800; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="mark">
+    <svg width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M8 22a16 16 0 0 1 32 0z" fill="#1A0E04"/><rect x="7" y="25" width="34" height="6" rx="3" fill="#1A0E04"/><rect x="7" y="33" width="34" height="7" rx="3.5" fill="#1A0E04"/></svg>
+  </div>
+  <div>
+    <h1>منيو لايف — منيو QR تفاعلي</h1>
+    <p>العميل يمسح الكود، يبني صنفه بنفسه على موبايله، ويشوفه بيتكوّم قدامه — والسعر بيتحرك مع كل طبقة.</p>
+  </div>
+  <div class="temp">اسم مؤقت</div>
+</div>
+
+<div class="two">
+  <div>
+    <h2>المشكلة</h2>
+    <ul>
+      <li>المنيو الورقي صورة ثابتة: العميل مش شايف الإضافة هتعمل إيه في الصنف، وبيسأل الويتر.</li>
+      <li>الإضافات (جبنة زيادة، بولا تالتة، صوص) أعلى هامش ربح — والعميل مش بيطلبها لأنه مش شايفها ولا عارف سعرها.</li>
+      <li>تطبيقات التوصيل بتاخد عمولة على كل طلب، والعميل بتاع المنصة مش بتاع المحل.</li>
+      <li>الطلب الجماعي على ترابيزة واحدة فوضى: كل واحد بيقول للويتر، والفاتورة بتتقسم بالعافية.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>الحل</h2>
+    <ul>
+      <li>منيو على QR الترابيزة — من غير تطبيق ومن غير تسجيل دخول.</li>
+      <li>محرك بناء أصناف: برجر، ساندويتش، بيتزا، آيس كريم، عصير، قهوة — أي صنف له قاعدة وإضافات.</li>
+      <li>الصنف بيتبني بصريًا طبقة طبقة، والسعر بيتفصّل سطر سطر تحت الصورة.</li>
+      <li>طلب جماعي وتقسيم فاتورة، وتيكت مطبخ بيوصل زي ما اتبنى بالظبط.</li>
+      <li class="pill">صفر عمولة على الطلبات</li>
+    </ul>
+  </div>
+</div>
+
+<h2>إيه اللي بيحصل على الترابيزة (٤٠ ثانية)</h2>
+<ul>
+  <li>يمسح QR الترابيزة ← المنيو بيفتح في المتصفح على طول.</li>
+  <li>يفتح الصنف ← يختار العيش، اللحمة، الجبنة، الإضافات، الصوص ← كل اختيار بينزل على الصورة قدامه.</li>
+  <li>السعر بيتحدّث لحظيًا ومفصّل: الأساسي + كل إضافة بسعرها.</li>
+  <li>يضيف للسلة، أو يبدأ طلب جماعي وكل واحد يضيف من موبايله.</li>
+  <li>يدفع كارت أو عند الكاشير، والطلب يوصل المطبخ بتفاصيله.</li>
+</ul>
+
+<h2>اللي بيوصلك كصاحب محل</h2>
+<div class="two">
+  <div class="box">
+    <ul>
+      <li>لوحة تحكم عربية: منيو، أسعار، إضافة صنف أو إقفاله (86) بضغطة.</li>
+      <li>شاشة طلبات لحظية + تيكت مطبخ.</li>
+      <li>كوبونات ونقاط ولاء برقم الموبايل.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <ul>
+      <li>تقرير الإضافات: أنهي إضافة بتتكسب وأنهي محدش بيطلبها.</li>
+      <li>متوسط الفاتورة وأوقات الذروة والأصناف الأكثر مبيعًا.</li>
+      <li>بيانات عملائك ملكك — مش ملك منصة.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>الباقات</h2>
+<table>
+  <tr><th>الباقة</th><th>لمين</th><th>فيها إيه</th><th>تأسيس (فرضية)</th><th>شهري (فرضية)</th></tr>
+  <tr><td><strong>البداية</strong></td><td>كافيه / محل صغير</td><td>منيو QR + بناء أصناف + سلة وطلب + لوحة تحكم أساسية</td><td>١٫٥٠٠ ج.م</td><td>٩٠٠ ج.م</td></tr>
+  <tr><td><strong>النمو</strong></td><td>مطعم</td><td>كل اللي فات + طلب جماعي وتقسيم + كوبونات ونقاط + شاشة مطبخ + تقرير إضافات</td><td>٢٫٥٠٠ ج.م</td><td>١٫٩٠٠ ج.م</td></tr>
+  <tr><td><strong>الفروع</strong></td><td>سلسلة</td><td>تعدد فروع + تقارير مجمعة + ربط كاشير/محاسبة + دعم أولوية</td><td>٤٫٠٠٠ ج.م</td><td>٣٫٥٠٠ ج.م</td></tr>
+</table>
+<div class="note">كل الأرقام فوق <strong>فرضيات للتفاوض</strong>، مش أسعار نهائية، وبتتظبط بعد أول عميلين. الإضافات المدفوعة: تصوير الأصناف، تصميم طبقاتها، طباعة أكواد QR بتصميم المحل.</div>
+
+<h2>البايلوت — أسبوعين، فرع واحد</h2>
+<div class="two">
+  <div class="box">
+    <ul>
+      <li><strong>إحنا نعمل:</strong> إدخال المنيو والإضافات وطبقاتها، أكواد QR للترابيزات، تدريب الكاشير والمطبخ، متابعة يومية أول أسبوع.</li>
+      <li><strong>المقابل:</strong> ١٫٠٠٠ ج.م رمزي (يتخصم من التأسيس لو كمّلت).</li>
+    </ul>
+  </div>
+  <div class="box">
+    <ul>
+      <li><strong>معايير نجاح مكتوبة قبل البدء:</strong> نسبة ترابيزات بتطلب من QR، متوسط فاتورة QR مقابل الطلب العادي، نسبة طلب الإضافات، زمن الطلب للجاهزية، رضا العملاء.</li>
+      <li><strong>بعد البايلوت:</strong> مراجعة أرقام معاك، وقرار اشتراك أو إيقاف من غير التزام.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="foot">
+  <span>منيو لايف — اسم مؤقت · نسخة تجريبية للعرض · كل الأسعار في الديمو افتراضية</span>
+  <span>ديمو مباشر: menulive-demo.surge.sh</span>
+</div>
+
+</body>
+</html>
