@@ -1218,6 +1218,7 @@ const ART_DEFS = `
     <stop offset="0.6" stop-color="#241812" stop-opacity="0.16"/>
     <stop offset="1" stop-color="#241812" stop-opacity="0"/>
   </radialGradient>
+  <filter id="contact" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
   <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
     <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2A1A10" flood-opacity="0.35"/>
   </filter>
@@ -1261,10 +1262,30 @@ const IMG = {
   lettuce: { src: 'assets/lettuce.png', w: 186, h: 66 },
   tomato: { src: 'assets/tomato.png', w: 180, h: 62 },
   pickles: { src: 'assets/pickles.png', w: 150, h: 46 },
+  egg: { src: 'assets/egg.png', w: 172, h: 48 },
+  mushroom: { src: 'assets/mushroom.png', w: 176, h: 46 },
+  onion: { src: 'assets/onion.png', w: 172, h: 45 },
+  jalapeno: { src: 'assets/jalapeno.png', w: 168, h: 44 },
   scoop: { src: 'assets/scoop.png', w: 84, h: 70 },
   cone: { src: 'assets/cone.png', w: 96, h: 200 },
   cup: { src: 'assets/cup.png', w: 150, h: 132 },
 };
+
+const OPT_IMG = {
+  sesame: 'bun_top', potato: 'bun_top', brown: 'bun_top',
+  p1: 'patty', p2: 'patty', p3: 'patty',
+  cheddar: 'cheese', swiss: 'cheese', smoked: 'cheese',
+  bacon: 'bacon', lettuce: 'lettuce', tomato: 'tomato', pickles: 'pickles',
+  egg: 'egg', mushroom: 'mushroom', onion: 'onion', jalapeno: 'jalapeno',
+};
+
+function thumbFor(opt) {
+  const key = OPT_IMG[opt.id];
+  if (!key) return null;
+  const m = IMG[key];
+  const src = (typeof window !== 'undefined' && window.ASSETS && window.ASSETS[key]) || m.src;
+  return `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:contain"/>`;
+}
 
 const FLAVOR_FILTER = {
   straw: 'hue-rotate(-24deg) saturate(1.5) brightness(1.02)',
@@ -1286,9 +1307,10 @@ function burgerLayers(item, sel) {
 
   L.push({
     key: 'plate', h: 0,
-    draw: () => `<ellipse cx="160" cy="${GROUND + 6}" rx="118" ry="19" fill="url(#shadowGrad)"/>
-      <ellipse cx="160" cy="${GROUND}" rx="104" ry="16" fill="url(#plateGrad)"/>
-      <ellipse cx="160" cy="${GROUND - 1}" rx="86" ry="11" fill="#000000" opacity="0.06"/>`,
+    draw: () => `<ellipse cx="160" cy="${GROUND + 10}" rx="126" ry="21" fill="url(#shadowGrad)"/>
+      <ellipse cx="160" cy="${GROUND}" rx="110" ry="17" fill="url(#plateGrad)"/>
+      <ellipse cx="160" cy="${GROUND - 1}" rx="92" ry="12" fill="#000000" opacity="0.05"/>
+      <ellipse cx="160" cy="${GROUND - 3}" rx="96" ry="10" fill="#000" opacity="0.22" filter="url(#contact)"/>`,
   });
 
   L.push({ key: 'bun-b', h: Math.round(IMG.bun_bottom.h * 0.45), draw: (y) => imgLayer('bun_bottom', y) });
@@ -1317,35 +1339,16 @@ function burgerLayers(item, sel) {
     L.push({ key: 'bacon', h: Math.round(IMG.bacon.h * 0.45), draw: (y) => imgLayer('bacon', y) });
   }
   if (has(sel, 'extras', 'mushroom')) {
-    L.push({
-      key: 'mushroom', h: 10,
-      draw: (y) => `<g filter="url(#softSm)">
-        <g fill="#7A5638"><ellipse cx="104" cy="${y - 4}" rx="17" ry="8"/><ellipse cx="152" cy="${y - 5}" rx="16" ry="7"/>
-        <ellipse cx="198" cy="${y - 4}" rx="17" ry="8"/><ellipse cx="230" cy="${y - 5}" rx="13" ry="7"/></g>
-        <g fill="#B08A61" opacity="0.8"><ellipse cx="104" cy="${y - 6}" rx="9" ry="3.4"/><ellipse cx="198" cy="${y - 6}" rx="9" ry="3.4"/></g></g>`,
-    });
+    L.push({ key: 'mushroom', h: Math.round(IMG.mushroom.h * 0.45), draw: (y) => imgLayer('mushroom', y) });
   }
   if (has(sel, 'extras', 'egg')) {
-    L.push({
-      key: 'egg', h: 12,
-      draw: (y) => `<g filter="url(#softSm)"><ellipse cx="160" cy="${y - 5}" rx="60" ry="13" fill="#FFFCF3"/>
-        <circle cx="160" cy="${y - 6}" r="9" fill="#F5A623"/><circle cx="157" cy="${y - 9}" r="3.4" fill="#FFD98A"/></g>`,
-    });
+    L.push({ key: 'egg', h: Math.round(IMG.egg.h * 0.45), draw: (y) => imgLayer('egg', y) });
   }
   if (has(sel, 'extras', 'onion')) {
-    L.push({
-      key: 'onion', h: 8,
-      draw: (y) => `<g stroke="#B77A3B" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.95" filter="url(#softSm)">
-        <path d="M84,${y - 3} q14,-7 26,0 q12,7 24,0"/><path d="M150,${y - 5} q14,-7 26,0 q12,7 24,0"/>
-        <path d="M204,${y - 3} q12,-7 22,0"/></g>`,
-    });
+    L.push({ key: 'onion', h: Math.round(IMG.onion.h * 0.45), draw: (y) => imgLayer('onion', y) });
   }
   if (has(sel, 'extras', 'jalapeno')) {
-    L.push({
-      key: 'jalapeno', h: 8,
-      draw: (y) => `<g filter="url(#softSm)"><g fill="#3F7A2E"><circle cx="112" cy="${y - 3}" r="8"/><circle cx="150" cy="${y - 4}" r="7.4"/><circle cx="190" cy="${y - 3}" r="8"/></g>
-        <g fill="#CBE8A8"><circle cx="112" cy="${y - 3}" r="3.4"/><circle cx="150" cy="${y - 4}" r="3"/><circle cx="190" cy="${y - 3}" r="3.4"/></g></g>`,
-    });
+    L.push({ key: 'jalapeno', h: Math.round(IMG.jalapeno.h * 0.45), draw: (y) => imgLayer('jalapeno', y) });
   }
   if (has(sel, 'veg', 'lettuce')) {
     L.push({ key: 'lettuce', h: Math.round(IMG.lettuce.h * 0.45), draw: (y) => imgLayer('lettuce', y) });
@@ -2267,7 +2270,7 @@ function tileHTML(g, o) {
   const minus = (on && g.type === 'multi') ? `<span class="tile-minus" data-act="optminus" data-g="${g.id}" data-o="${o.id}">−</span>` : '';
   return `<button class="tile ${on ? 'on' : ''}" data-act="opt" data-g="${g.id}" data-o="${o.id}">
     ${price}${badge}${minus}
-    <span class="tile-art">${glyphFor(o)}</span>
+    <span class="tile-art">${thumbFor(o) || glyphFor(o)}</span>
     <span class="tile-label">${o.label}</span>
   </button>`;
 }
