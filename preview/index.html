@@ -1258,6 +1258,7 @@ const IMG = {
   bun_bottom: { src: 'assets/bun_bottom.webp', w: 231, h: 64 },
   bun_top: { src: 'assets/bun_top.webp', w: 231, h: 120 },
   patty: { src: 'assets/patty.webp', w: 209, h: 103 },
+  patty_thin: { src: 'assets/patty_thin.webp', w: 209, h: 68 },
   cheese: { src: 'assets/cheese.webp', w: 220, h: 117 },
   bacon: { src: 'assets/bacon.webp', w: 216, h: 54 },
   lettuce: { src: 'assets/lettuce.webp', w: 209, h: 138 },
@@ -1333,8 +1334,9 @@ function burgerLayers(item, sel) {
 
   const pattyOpt = optOf(item, 'patty', sel0(sel, 'patty')[0]);
   const nPatty = pattyOpt && pattyOpt.layer ? pattyOpt.layer.n : 1;
+  const pattyKey = nPatty > 1 ? 'patty_thin' : 'patty';
   for (let i = 0; i < nPatty; i++) {
-    L.push({ key: 'patty' + i, h: Math.round(IMG.patty.h * 0.55), draw: (y) => imgLayer('patty', y) });
+    L.push({ key: 'patty' + i, h: Math.round(IMG[pattyKey].h * 0.55), draw: (y) => imgLayer(pattyKey, y) });
   }
 
   sel0(sel, 'cheese').forEach((c) => {
@@ -1732,7 +1734,7 @@ function renderArt(item, sel, animateKeys) {
   const stackH = GROUND - y;
   const avail = GROUND - TOP_LIMIT;
   const s = stackH > avail ? avail / stackH : 1;
-  const inner = `<g transform="translate(0,${GROUND}) scale(${s.toFixed(4)}) translate(0,${-GROUND})">${parts.join('')}</g>`;
+  const inner = `<g transform="translate(160,${GROUND}) scale(${s.toFixed(4)}) translate(-160,${-GROUND})">${parts.join('')}</g>`;
   const top = Math.max(0, Math.min(y - 18, layers.topBound != null ? layers.topBound : 1e9));
   const vb = `24 ${top} 272 ${Math.min(360, GROUND + 78 - top)}`;
   return svgWrap(inner, vb);
