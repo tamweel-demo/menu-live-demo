@@ -1255,19 +1255,19 @@ function optOf(item, gid, oid) {
    البرجر
    ============================================================ */
 const IMG = {
-  bun_bottom: { src: 'assets/bun_bottom.webp', w: 154, h: 26 },
-  bun_top: { src: 'assets/bun_top.webp', w: 181, h: 55 },
-  patty: { src: 'assets/patty.webp', w: 176, h: 87 },
-  patty_thin: { src: 'assets/patty_thin.webp', w: 176, h: 58 },
-  cheese: { src: 'assets/cheese.webp', w: 190, h: 101 },
+  bun_bottom: { src: 'assets/bun_bottom.webp', w: 173, h: 35 },
+  bun_top: { src: 'assets/bun_top.webp', w: 173, h: 68 },
+  patty: { src: 'assets/patty.webp', w: 176, h: 44 },
+  patty_thin: { src: 'assets/patty_thin.webp', w: 176, h: 30 },
+  cheese: { src: 'assets/cheese.webp', w: 171, h: 26 },
   bacon: { src: 'assets/bacon.webp', w: 180, h: 45 },
-  lettuce: { src: 'assets/lettuce.webp', w: 199, h: 35 },
-  tomato: { src: 'assets/tomato.webp', w: 171, h: 27 },
-  pickles: { src: 'assets/pickles.webp', w: 168, h: 13 },
-  egg: { src: 'assets/egg.webp', w: 170, h: 93 },
-  mushroom: { src: 'assets/mushroom.webp', w: 160, h: 42 },
-  onion: { src: 'assets/onion.webp', w: 156, h: 41 },
-  jalapeno: { src: 'assets/jalapeno.webp', w: 152, h: 40 },
+  lettuce: { src: 'assets/lettuce.webp', w: 194, h: 29 },
+  tomato: { src: 'assets/tomato.webp', w: 157, h: 27 },
+  pickles: { src: 'assets/pickles.webp', w: 175, h: 18 },
+  egg: { src: 'assets/egg.webp', w: 170, h: 60 },
+  mushroom: { src: 'assets/mushroom.webp', w: 160, h: 34 },
+  onion: { src: 'assets/onion.webp', w: 156, h: 34 },
+  jalapeno: { src: 'assets/jalapeno.webp', w: 152, h: 32 },
   scoop: { src: 'assets/scoop.webp', w: 84, h: 84 },
   cone: { src: 'assets/cone.webp', w: 96, h: 96 },
   cup: { src: 'assets/cup.webp', w: 150, h: 136 },
@@ -1278,9 +1278,10 @@ const IMG = {
   sauce_garlic: { src: 'assets/sauce_garlic.webp', w: 176, h: 37 },
 };
 
+
 const ADV = {
-  bun_bottom: 26, bun_top: 60, patty: 36, patty_thin: 26, cheese: 12, bacon: 10,
-  mushroom: 10, egg: 22, onion: 8, jalapeno: 8, lettuce: 30, tomato: 8, pickles: 8,
+  bun_bottom: 30, bun_top: 64, patty: 38, patty_thin: 25, cheese: 20, bacon: 12,
+  mushroom: 8, egg: 18, onion: 6, jalapeno: 6, lettuce: 23, tomato: 21, pickles: 13,
 };
 const advOf = (k) => (ADV[k] != null ? ADV[k] : Math.round((IMG[k] ? IMG[k].h : 20) * 0.55));
 
@@ -1313,7 +1314,7 @@ const FLAVOR_FILTER = {
 function imgLayer(key, y) {
   const m = IMG[key];
   const src = (typeof window !== 'undefined' && window.ASSETS && window.ASSETS[key]) || m.src;
-  return `<g filter="url(#softSm)"><image href="${src}" x="${160 - m.w / 2}" y="${y - m.h}" width="${m.w}" height="${m.h}" preserveAspectRatio="none"/></g>`;
+  return `<g filter="url(#softSm)"><image href="${src}" x="${160 - m.w / 2}" y="${y + 15 - m.h}" width="${m.w}" height="${m.h}" preserveAspectRatio="none"/></g>`;
 }
 
 function burgerLayers(item, sel) {
@@ -1377,7 +1378,7 @@ function burgerLayers(item, sel) {
   L.push({ key: 'bun-t', h: advOf('bun_top'), draw: (y) => imgLayer('bun_top', y) });
 
   const total = L.reduce((a, l) => a + l.h, 0);
-  L.topBound = GROUND - total - 26;
+  L.topBound = GROUND - total - 44;
   L.frameW = 336;
   return L;
 }
