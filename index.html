@@ -1360,7 +1360,7 @@ function burgerLayers(item, sel) {
   L.push({ key: 'bun-t', h: Math.round(IMG.bun_top.h * 0.45), draw: (y) => imgLayer('bun_top', y) });
 
   const total = L.reduce((a, l) => a + l.h, 0);
-  L.topBound = GROUND - total - 46;
+  L.topBound = GROUND - total - 104;
   return L;
 }
 
